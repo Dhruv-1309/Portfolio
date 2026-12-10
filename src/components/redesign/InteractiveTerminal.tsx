@@ -56,13 +56,18 @@ const COMMAND_MAP: Record<string, React.ReactNode> = {
         </a>
       </div>
       <div>
-        <p className="text-white font-medium">3. Digital Spending Tracker — Expense Analytics & Anomaly Detection</p>
+        <p className="text-white font-medium">3. PocketLog — Privacy-First Personal Finance Platform</p>
         <p className="text-slate-400">
-          JavaScript (ES6+), HTML5, CSS3, Firebase Auth, Cloud Firestore, Chart.js. Automated category anomaly detection with statistical Z-score threshold of 2 (|Z| &gt; 2) and Excel export.
+          TypeScript, React 19, Express 5, PostgreSQL, Prisma, Tailwind CSS, Chart.js, Firebase Auth, IndexedDB, pg-boss. Integer-paise math, offline sync, AES-256-GCM backups, and Z-score anomaly detection (|Z| &gt; 2).
         </p>
-        <a href="https://github.com/Dhruv-1309/Digital-Spending-Tracker" target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline text-xs">
-          github.com/Dhruv-1309/Digital-Spending-Tracker
-        </a>
+        <div className="flex flex-wrap items-center gap-3 text-xs">
+          <a href="https://github.com/Dhruv-1309/pocketlog" target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline">
+            github.com/Dhruv-1309/pocketlog
+          </a>
+          <a href="https://digital-spending-tracker.vercel.app/" target="_blank" rel="noreferrer" className="text-emerald-400 hover:underline">
+            digital-spending-tracker.vercel.app
+          </a>
+        </div>
       </div>
     </div>
   ),

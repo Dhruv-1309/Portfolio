@@ -46,7 +46,7 @@ const RESUME_SKILL_GROUPS: SkillCategory[] = [
     ],
     description:
       "Multi-paradigm languages for enterprise backend systems, native Android development, and modern reactive web applications.",
-    relevance: "Applied across DSA Tracker, Contestory (CodeCountdown), and Digital Spending Tracker",
+    relevance: "Applied across DSA Tracker, Contestory (CodeCountdown), and PocketLog",
   },
   {
     id: "backend",

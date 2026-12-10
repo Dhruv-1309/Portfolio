@@ -21,6 +21,7 @@ import {
   Terminal,
   Layers,
   Code2,
+  ExternalLink,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -219,54 +220,98 @@ const VERIFIED_PROJECTS: ProjectData[] = [
     githubUrl: "https://github.com/Dhruv-1309/Contestory",
   },
   {
-    id: "spending-tracker",
-    title: "Digital Spending Tracker",
-    subtitle: "Expense Analytics & Anomaly Detection",
-    category: "Web Application",
-    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&h=450&fit=crop",
+    id: "pocketlog",
+    title: "PocketLog",
+    subtitle: "Privacy-First Personal Finance Platform",
+    category: "Full-Stack Web",
+    image: "/projects/pocketlog/dashboard-dark.png",
     description:
-      "Multi-device income and expense tracking web application with Firebase Auth and Cloud Firestore, featuring statistical Z-score anomaly detection (|Z| > 2) and Chart.js analytics.",
+      "Offline-first personal finance monorepo engineered with exact integer-paise arithmetic, IndexedDB sync queue, client-side AES-256-GCM backups, Z-score anomaly detection, and pg-boss recurring Autopay.",
     overview:
-      "Built with JavaScript (ES6+), HTML5, CSS3, Firebase Authentication, and Cloud Firestore for real-time NoSQL transaction persistence and custom category creation. Engineered automated category-level spending anomaly detection using a statistical Z-score threshold of 2 (|Z| > 2) and an interactive Chart.js analytics dashboard with client-side Excel export.",
+      "Built as a full-stack TypeScript monorepo with React 19, Tailwind CSS, Express 5, Prisma ORM, and PostgreSQL (Neon). Engineered exact integer-paise financial math to eliminate floating-point drift, an IndexedDB offline mutation queue with exponential-backoff replay, client-side AES-256-GCM passphrase-encrypted backups, optional TOTP 2FA with 15-day sessions, statistical Z-score anomaly detection (|Z| > 2), and recurring Autopay scheduling with month-end and leap-year clamping via pg-boss.",
     features: [
       {
-        title: "Statistical Z-Score Anomaly Detection",
+        title: "Exact Integer-Paise Accounting",
         description:
-          "Calculates historical category mean and standard deviation, dynamically flagging outlier transactions exceeding 2 standard deviations (|Z| > 2).",
+          "Performs all monetary arithmetic in integer paise (1 INR = 100 paise) in a shared TypeScript engine, eliminating binary floating-point rounding drift.",
       },
       {
-        title: "Firebase Auth & Cloud Firestore",
+        title: "Offline-First IndexedDB Sync",
         description:
-          "Multi-device real-time NoSQL transaction persistence, user authentication, and custom category management.",
+          "Applies optimistic UI mutations locally and queues operations in IndexedDB for sequential /api/v1/sync replay with exponential backoff and rollback.",
       },
       {
-        title: "3D Chart.js Analytics Dashboard",
+        title: "Client-Side AES-256-GCM & 2FA",
         description:
-          "Visualizes expenditure across 3 dimensions: category distribution, time-series progression, and day-of-week consumption patterns.",
+          "Supports browser-only PBKDF2-SHA-256 + AES-256-GCM encrypted JSON backups, optional TOTP 2FA with recovery codes, and 15-day persistent sessions.",
       },
       {
-        title: "Client-Side Excel Export",
+        title: "Z-Score Anomalies & Autopay",
         description:
-          "One-click complete transaction history download formatted for spreadsheet analysis and record keeping.",
+          "Flags spending outliers above 2 standard deviations (|Z| > 2) and automates recurring monthly Autopay schedules with month-boundary clamping via pg-boss.",
       },
     ],
     metrics: [
-      { label: "Anomaly Filter", value: "|Z| > 2 Z-Score" },
-      { label: "Data Store", value: "Cloud Firestore" },
-      { label: "Auth", value: "Firebase Auth" },
-      { label: "Dimensions", value: "3D Chart.js" },
-      { label: "Export", value: "Excel Export" },
+      { label: "Precision", value: "Integer Paise" },
+      { label: "Offline Sync", value: "IndexedDB Queue" },
+      { label: "Encryption", value: "AES-256-GCM" },
+      { label: "Anomaly Filter", value: "|Z| > 2 Score" },
+      { label: "Database", value: "PostgreSQL" },
+      { label: "Auth & 2FA", value: "Firebase + TOTP" },
     ],
     techStack: [
-      "JavaScript (ES6+)",
-      "HTML5",
-      "CSS3",
-      "Firebase Authentication",
-      "Cloud Firestore",
+      "TypeScript",
+      "React 19",
+      "Express 5",
+      "PostgreSQL",
+      "Prisma",
+      "Tailwind CSS",
       "Chart.js",
-      "Statistical Z-Score",
+      "Firebase Auth",
+      "IndexedDB",
+      "pg-boss",
+      "Zod",
     ],
-    githubUrl: "https://github.com/Dhruv-1309/Digital-Spending-Tracker",
+    githubUrl: "https://github.com/Dhruv-1309/pocketlog",
+    liveUrl: "https://digital-spending-tracker.vercel.app/",
+    screenshots: [
+      {
+        url: "/projects/pocketlog/dashboard-dark.png",
+        title: "Executive Finance Dashboard (Dark)",
+        caption: "Real-time INR net balance, monthly budget goal progress, safe-to-spend pace, weekly activity chart, and recent ledger entries.",
+        tag: "Dashboard",
+      },
+      {
+        url: "/projects/pocketlog/transactions.png",
+        title: "Filterable Transactions Ledger",
+        caption: "Date-grouped transaction history with instant search, income/expense filtering, month selectors, and Autopay badges.",
+        tag: "Transactions",
+      },
+      {
+        url: "/projects/pocketlog/analytics.png",
+        title: "Analytics & Spend Projections",
+        caption: "Month-end projected spend pace, category breakdown donut chart, daily burn metrics, and money runway estimation.",
+        tag: "Analytics",
+      },
+      {
+        url: "/projects/pocketlog/autopay.png",
+        title: "Recurring Autopay & Timeline",
+        caption: "Automated recurring expense and SIP plans with month-end clamping and an upcoming 30-day schedule timeline.",
+        tag: "Autopay",
+      },
+      {
+        url: "/projects/pocketlog/dashboard-light.png",
+        title: "Adaptive Light Theme Dashboard",
+        caption: "Warm parchment light mode paired with high-contrast forest charcoal sidebar and accessible WCAG-checked surfaces.",
+        tag: "Light Mode",
+      },
+      {
+        url: "/projects/pocketlog/login.png",
+        title: "Zero-Aggregator Privacy Login",
+        caption: "Google and email authentication with zero bank credential scraping or SMS access.",
+        tag: "Auth",
+      },
+    ],
   },
 ];
 
@@ -1027,18 +1072,40 @@ export default function Portfolio() {
                           <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
                         </Button>
 
-                        <motion.a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          whileHover={{ scale: 1.06 }}
-                          whileTap={{ scale: 0.94 }}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-300 hover:text-white transition-colors"
-                          aria-label={`View ${project.title} source code on GitHub`}
-                        >
-                          <Github className="w-3.5 h-3.5" />
-                          <span>Source Code</span>
-                        </motion.a>
+                        <div className="flex items-center gap-2">
+                          {project.liveUrl && (
+                            <motion.a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              whileHover={{ scale: 1.06 }}
+                              whileTap={{ scale: 0.94 }}
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium text-white transition-colors"
+                              style={{
+                                backgroundColor: `${palette.primary}22`,
+                                borderColor: `${palette.primary}55`,
+                                color: palette.accent,
+                              }}
+                              aria-label={`Open ${project.title} live application`}
+                            >
+                              <ExternalLink className="w-3.5 h-3.5" />
+                              <span>Live</span>
+                            </motion.a>
+                          )}
+
+                          <motion.a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            whileHover={{ scale: 1.06 }}
+                            whileTap={{ scale: 0.94 }}
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-300 hover:text-white transition-colors"
+                            aria-label={`View ${project.title} source code on GitHub`}
+                          >
+                            <Github className="w-3.5 h-3.5" />
+                            <span>Source Code</span>
+                          </motion.a>
+                        </div>
                       </div>
                     </SpotlightCard>
                   </TiltCard>
@@ -1104,7 +1171,7 @@ export default function Portfolio() {
                       Dhruv B — Official Resume
                     </h3>
                     <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                      Software Development | Backend & Full-Stack Engineering | Android Development. Comprehensive academic record at KL University (CGPA: 9.58 / 10.0), 968+ competitive programming solutions, and production project prototypes (DSA Tracker, Contestory, Digital Spending Tracker).
+                      Software Development | Backend & Full-Stack Engineering | Android Development. Comprehensive academic record at KL University (CGPA: 9.58 / 10.0), 968+ competitive programming solutions, and production project prototypes (DSA Tracker, Contestory, PocketLog).
                     </p>
 
                     {/* Quick Resume Highlights */}

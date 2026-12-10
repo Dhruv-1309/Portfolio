@@ -50,7 +50,7 @@ All portfolio projects directly mirror verified production repositories and acad
 | :--- | :--- | :--- |
 | **[DSA Tracker](https://github.com/Dhruv-1309/dsa-tracker)** | Full-stack problem practice platform with 35 REST APIs, 10 controllers, 8 PostgreSQL tables, stateless JJWT + OAuth auth, @BatchSize N+1 optimization, and spaced repetition. | Java · Spring Boot · Spring Security · JPA/Hibernate · PostgreSQL · React (Vite) · TypeScript · Maven |
 | **[Contestory (CodeCountdown)](https://github.com/Dhruv-1309/Contestory)** | Native Android app synchronizing live & upcoming contests across Codeforces, LeetCode, CodeChef, and AtCoder with reactive filters and persistent reboot-resilient reminders. | Kotlin · Android SDK · MVVM · Repository Pattern · Retrofit 2 · Coroutines · LiveData · Material 3 · AlarmManager |
-| **[Digital Spending Tracker](https://github.com/Dhruv-1309/Digital-Spending-Tracker)** | Multi-device personal finance tracker with real-time Firestore persistence, automated category spending anomaly detection (\|Z\| > 2), and interactive 3D Chart.js visual analytics. | JavaScript (ES6+) · HTML5 · CSS3 · Firebase Authentication · Cloud Firestore · Chart.js |
+| **[PocketLog](https://github.com/Dhruv-1309/pocketlog)** ([Live Demo](https://digital-spending-tracker.vercel.app/)) | Privacy-first personal finance monorepo with exact integer-paise math, IndexedDB offline sync, AES-256-GCM backups, TOTP 2FA, Z-score anomaly detection (\|Z\| > 2), and `pg-boss` recurring Autopay. | TypeScript · React 19 · Express 5 · PostgreSQL · Prisma · Tailwind CSS · Chart.js · Firebase Auth |
 
 ---
 
